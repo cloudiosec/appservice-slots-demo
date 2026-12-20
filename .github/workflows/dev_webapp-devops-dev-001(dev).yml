@@ -1,65 +1,74 @@
-# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
-# More GitHub Actions for Azure: https://github.com/Azure/actions
-
-name: Build and deploy ASP.Net Core app to Azure Web App - webapp-devops-dev-001
+name: Build and deploy to App Service
 
 on:
   push:
-    branches:
-      - 'dev'
+    branches: [main, dev, qa]
   workflow_dispatch:
+
+env:
+  APP_NAME: webapp-devops-dev-001
+  PROJECT_PATH: app/HelloApp.csproj
+  DOTNET_VERSION: '10.x'
 
 jobs:
   build:
     runs-on: windows-latest
     permissions:
-      contents: read #This is required for actions/checkout
-
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up .NET Core
+      - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: Build with dotnet
-        run: dotnet build --configuration Release
+      - name: Build
+        run: dotnet build ${{ env.PROJECT_PATH }} --configuration Release
 
-      - name: dotnet publish
-        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+      - name: Publish
+        run: dotnet publish ${{ env.PROJECT_PATH }} -c Release -o "${{ runner.temp }}/myapp"
 
-      - name: Upload artifact for deployment job
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          name: dotnet-app
+          path: ${{ runner.temp }}/myapp
 
   deploy:
     runs-on: windows-latest
     needs: build
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
-
+      id-token: write
+      contents: read
     steps:
-      - name: Download artifact from build job
+      - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: .net-app
-      
+          name: dotnet-app
+
+      # main -> production, dev -> dev slot, qa -> qa slot
+      - name: Pick slot
+        id: slot
+        shell: bash
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) echo "name=production" >> "$GITHUB_OUTPUT" ;;
+            dev)  echo "name=dev" >> "$GITHUB_OUTPUT" ;;
+            qa)   echo "name=qa" >> "$GITHUB_OUTPUT" ;;
+            *)    echo "Unsupported branch ${GITHUB_REF_NAME}"; exit 1 ;;
+          esac
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_BECB5F9FB0104BEB81DBA961477F6645 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_F6554DA31E304035B08B73176093985A }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_3E40FFB90AB5468390F50F790771BE9B }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_4CA533FD597242DFA5FD5E0E9CCEE570 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_7CEBCE01E52A46F9906DB137B99B00BD }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_64DE0EB97EE0409DA64641793036EC92 }}
 
       - name: Deploy to Azure Web App
-        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'webapp-devops-dev-001'
-          slot-name: 'dev'
+          app-name: ${{ env.APP_NAME }}
+          slot-name: ${{ steps.slot.outputs.name }}
           package: .
-          
