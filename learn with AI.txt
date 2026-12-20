@@ -1,0 +1,126 @@
+Use these prompts and learn anything:
+
+1. Create a Personalized Learning Roadmap
+
+No more $200 courses with 80% filler content. Just what YOU need to learn.
+
+Prompt:
+
+"I want to learn [skill] from complete beginner to advanced level.
+
+My current knowledge: [describe what you already know]
+
+Time available: [hours per week]
+
+Learning style: [visual/hands-on/reading/etc.]
+
+End goal: [what you want to achieve]
+
+Create a detailed 12-week learning roadmap with:
+
+1. Weekly focus areas and milestones
+
+2. Specific topics to cover in order
+
+3. Estimated time for each section
+
+4. How to measure progress"
+
+2. Get Concepts Explained Multiple Ways
+
+Prompt:
+
+"Explain [concept] to me in 4 different ways:
+
+1. Like I'm 10 years old (simple analogy)
+
+2. Using a real-world example
+
+3. With a technical breakdown
+
+4. Through a story or scenario
+
+Concept: [what you're trying to understand]"
+
+3. Build Practice Projects That Matter
+
+Learn by DOING, not just watching videos you'll forget in a week.
+
+Prompt:
+
+"I'm learning [skill] and need hands-on practice.
+
+My skill level: [beginner/intermediate/advanced]
+
+My interests: [what motivates you]
+
+Time per project: [hours available]
+
+Create 5 project ideas that:
+
+- Match my skill level
+- Gradually increase in difficulty
+- Can be added to a portfolio
+- Teach practical, real-world applications
+
+For each project, outline the steps and what I'll learn."
+
+4. Get Instant Answers to Specific Questions
+
+No more scrolling through 40-minute videos to find one answer.
+
+Prompt:
+
+"I'm stuck on this specific part of [skill/topic]:
+
+[describe exactly what you don't understand]
+
+Explain it clearly and provide:
+
+1. The answer to my specific question
+
+2. Why it works this way
+
+3. Common mistakes people make here
+
+4. A simple example I can reference"
+
+5. Create Custom Flashcards & Study Materials
+
+Prompt:
+
+"Create a study guide for [topic] that includes:
+
+1. 20 key concepts I must memorize
+
+2. Flashcard-style Q&A for each concept
+
+3. Mnemonics or memory tricks
+
+4. Common misconceptions to avoid
+
+5. Self-test questions with answers
+
+Topic: [what you're studying]
+
+My goal: [exam, certification, practical use, etc.]"
+
+6. Learn Through the Feynman Technique
+
+This forces deep understanding instead of surface-level memorization.
+
+Prompt:
+
+"I want to truly understand [concept] using the Feynman Technique.
+
+1. Explain [concept] to me in simple terms
+
+2. Ask me to explain it back to you in my own words
+
+3. Identify gaps in my understanding based on my explanation
+
+4. Re-teach I'm missing
+
+5. Give me an analogy to solidify my understanding
+
+Let's start: [paste the concept or topic]"
